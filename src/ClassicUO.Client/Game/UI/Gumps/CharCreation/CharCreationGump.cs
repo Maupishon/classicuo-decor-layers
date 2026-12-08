@@ -64,7 +64,8 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
         public void SetCharacter(PlayerMobile character)
         {
             _character = character;
-            SetStep(CharCreationStep.ChooseProfession);
+            // Nelderim: profession, stats and skills are chosen in game, the server ignores them here
+            SetStep(CharCreationStep.ChooseCity);
         }
 
         public void SetAttributes(bool force = false)
@@ -147,6 +148,10 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
             {
                 _loginScene.StepBack();
             }
+            else if (_currentStep == CharCreationStep.ChooseCity)
+            {
+                SetStep(CharCreationStep.Appearence);
+            }
             else
             {
                 SetStep(_currentStep - steps);
@@ -213,7 +218,7 @@ namespace ClassicUO.Game.UI.Gumps.CharCreation
                         Remove(existing);
                     }
 
-                    Add(new CreateCharSelectionCityGump((byte) _selectedProfession.DescriptionIndex, _loginScene), 4);
+                    Add(new CreateCharSelectionCityGump(0 /* Profession.Advanced */, _loginScene), 4);
 
                     ChangePage(4);
 
