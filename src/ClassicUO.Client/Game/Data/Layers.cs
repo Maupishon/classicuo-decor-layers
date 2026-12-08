@@ -73,6 +73,7 @@ namespace ClassicUO.Game.Data
         TattooTorso = 0x24,
         TattooHead = 0x25,
         Belt2 = 0x26,
-        Head2 = 0x27
+        Head2 = 0x27,
+        Robe2 = 0x28
     }
 }

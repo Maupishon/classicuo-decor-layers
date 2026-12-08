@@ -40,7 +40,7 @@ namespace ClassicUO.Game.Data
                 // 0
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Helmet, Layer.Head2,
                 Layer.TwoHanded, Layer.Cloak
             },
@@ -48,7 +48,7 @@ namespace ClassicUO.Game.Data
                 // 1
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             },
@@ -56,7 +56,7 @@ namespace ClassicUO.Game.Data
                 // 2
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             },
@@ -64,14 +64,14 @@ namespace ClassicUO.Game.Data
                 // 3
                 Layer.Cloak, Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Waist, Layer.Belt2,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2, Layer.Waist, Layer.Belt2,
                 Layer.Necklace, Layer.Hair, Layer.Beard, Layer.Earrings, Layer.Helmet, Layer.Head2, Layer.OneHanded, Layer.TwoHanded
             },
             {
                 // 4
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             },
@@ -79,7 +79,7 @@ namespace ClassicUO.Game.Data
                 // 5
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             },
@@ -87,7 +87,7 @@ namespace ClassicUO.Game.Data
                 // 6
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             },
@@ -95,7 +95,7 @@ namespace ClassicUO.Game.Data
                 // 7
                 Layer.TattooRArm, Layer.TattooLArm, Layer.TattooRLeg, Layer.TattooLLeg, Layer.TattooTorso, Layer.TattooHead,
                 Layer.Shirt, Layer.Pants, Layer.Shoes, Layer.Legs, Layer.Torso, Layer.Ring, Layer.Talisman,
-                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe,
+                Layer.Bracelet, Layer.Face, Layer.Arms, Layer.Gloves, Layer.Skirt, Layer.Tunic, Layer.Robe, Layer.Robe2,
                 Layer.Necklace, Layer.Hair, Layer.Waist, Layer.Belt2, Layer.Beard, Layer.Earrings, Layer.OneHanded, Layer.Cloak,
                 Layer.Helmet, Layer.Head2, Layer.TwoHanded
             }

@@ -12,10 +12,14 @@
 | 0x25 | TattooHead | przed Shirt |
 | 0x26 | Belt2 ("pas2") | zaraz po Waist |
 | 0x27 | Head2 (kaptur, nad Helmet) | zaraz po Helmet |
+| 0x28 | Robe2 (szata, która nie ukrywa Torso i Arms) | zaraz po Robe |
 
 0x1E i 0x1F pominięte celowo: w ServUO 0x1E to `Reserved_x1E`, a 0x1F to `SecureTrade`
 (`SecureTradeContainer` ma `Layer = Layer.SecureTrade`, `Server/Items/SecureTradeContainer.cs:17`).
 W świecie tatuaże w wierszu kierunku 3 stoją po Cloak, w pozostałych na początku listy.
+
+`Robe2` rysuje się nad Robe (OuterTorso, 22). Klient chowa Torso i Arms tylko dla layera Robe (`MobileView.IsCovered`),
+więc `Robe2` ich nie wyłącza; widać je tam, gdzie jego animacja i gump są przezroczyste. Nie chowa też włosów ani hełmu.
 
 ## Serwer ServUO: minimalna zmiana (opis; w tym repo nie ma kodu serwera)
 
@@ -30,9 +34,10 @@ W świecie tatuaże w wierszu kierunku 3 stoją po Cloak, w pozostałych na pocz
    TattooHead = 0x25,
    Belt2 = 0x26,
    Head2 = 0x27,
+   Robe2 = 0x28,
    ```
-   W komentowanym bloku usunąć `Reserved_x20..x26`, żeby nie dublować (w komentarzu nie przeszkadzają, ale mylą).
-2. Pakiety: nic. `Packets.cs` (~3755-3775) wysyła `(byte)item.Layer` i dedupuje po `m_DupedLayers[256]`, więc 0x20-0x26 przejdą.
+   W komentowanym bloku usunąć `Reserved_x20..x28`, żeby nie dublować (w komentarzu nie przeszkadzają, ale mylą).
+2. Pakiety: nic. `Packets.cs` (~3755-3775) wysyła `(byte)item.Layer` i dedupuje po `m_DupedLayers[256]`, więc 0x20-0x28 przejdą.
 3. Zapis/odczyt: nic. `Item.Serialize` zapisuje layer jako `byte` (`m_Layer = (Layer)reader.ReadByte()`, `Item.cs:3462/3675/3814`).
 4. Zakładanie: `Item.CanEquip` (`Item.cs:1774`) wymaga `Layer != Invalid` i pustego slotu. `EquipReq` (0x13) nie sprawdza zakresu layera.
 5. Do sprawdzenia przed wdrożeniem (nie sprawdzone): skrypty z pętlami po `Layer` lub rzutowaniem `(Layer)i` (np. `LevelItemManager`, `Possess`, `Mannequin` w skryptach Nelderim). `BulletinBoards` używa `<= Layer.Mount`, więc nowych layerów nie obejmie.
@@ -109,7 +114,7 @@ Do działającego klienta kopiuj tylko `ClassicUO.exe` i `ClassicUO.{Assets,IO,R
 
 ## Merge do własnego klienta (np. innego forka 1.x)
 
-Zmiany to 6 commitów na `b13d3fe82` (gałąź `decor-layers`). Najprościej:
+Zmiany to commity na `b13d3fe82` (gałąź `decor-layers`). Najprościej:
 
 ```bash
 git remote add decor https://github.com/Maupishon/classicuo-decor-layers.git
@@ -118,9 +123,9 @@ git merge decor/decor-layers        # albo: git cherry-pick b13d3fe82..decor/dec
 ```
 
 Miejsca, w których mogą być konflikty (to jedyne pliki kodu, które ruszamy):
-- `src/ClassicUO.Client/Game/Data/Layers.cs`: wartości enuma 0x20-0x27 na końcu.
-- `src/ClassicUO.Client/Game/Constants.cs`: `USED_LAYER_COUNT` (31) i `BAD_CONTAINER_LAYERS` (dopisane wpisy do indeksu 0x27).
-- `src/ClassicUO.Client/Game/Data/LayerOrder.cs`: w każdym z 8 wierszy tatuaże przed `Shirt` (w wierszu 3 po `Cloak`), `Belt2` po `Waist`, `Head2` po `Helmet`.
+- `src/ClassicUO.Client/Game/Data/Layers.cs`: wartości enuma 0x20-0x28 na końcu.
+- `src/ClassicUO.Client/Game/Constants.cs`: `USED_LAYER_COUNT` (32) i `BAD_CONTAINER_LAYERS` (dopisane wpisy do indeksu 0x28).
+- `src/ClassicUO.Client/Game/Data/LayerOrder.cs`: w każdym z 8 wierszy tatuaże przed `Shirt` (w wierszu 3 po `Cloak`), `Belt2` po `Waist`, `Head2` po `Helmet`, `Robe2` po `Robe`.
 - `src/ClassicUO.Client/Game/UI/Controls/PaperDollInteractable.cs`: te same wpisy w `_layerOrder` i `_layerOrder_quiver_fix`.
 - `src/ClassicUO.Client/Network/PacketHandlers.cs`: warunek odświeżenia paperdolla w `EquipItem` (`Layer.Mount` lub `>= Layer.TattooRArm`).
 
@@ -140,4 +145,5 @@ Jeśli Twój klient ma własne layery, po scaleniu sprawdź, że `USED_LAYER_COU
 - Paperdoll: własny i cudzy; po założeniu i zdjęciu paperdoll się odświeża; tatuaż pod Shirt.
 - Zwłoki: po śmierci nie ma wyjątku w logu (`BAD_CONTAINER_LAYERS`), tatuaż (Blessed) zostaje, nie jest wyświetlany jako łup.
 - Handel (`SecureTrade` 0x1F) w czasie noszenia tatuażu lewej ręki: brak artefaktów.
+- Robe2 na zbroi (Torso + Arms): zbroja nadal się rysuje (świat i paperdoll); Robe2 leży nad Robe.
 - Kliknięcie na postać: tatuaż nie jest klikalny (pixel-check kończy się na Mount; zamierzone).
